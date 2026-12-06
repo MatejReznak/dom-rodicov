@@ -88,7 +88,7 @@ for o in H["openings"]:
     i = len(OPEN) - 1
     if t == "d":
         # krídlo sa otvára do miestnosti, ku ktorej dvere patria (room)
-        rr = next(q for q in rooms if q["id"] == o["room"])
+        rr = next(q for q in rooms if q["id"] == o.get("into", o["room"]))
         c = max(rr["r"], key=lambda q: q[2] * q[3])
         sw = (1 if c[1] + c[3] / 2 > y + h / 2 else -1) if w >= h else (1 if c[0] + c[2] / 2 > x + w / 2 else -1)
         DOORS.append([i, o.get("hinge", "l"), sw])
@@ -194,7 +194,7 @@ ROOF = dict(poly=RPOLY, rects=[[r[0] - ov, r[1] - ov, r[2] + 2 * ov, r[3] + 2 * 
             foot=[[r[0] - ov, r[1] - ov, r[2] + 2 * ov, r[3] + 2 * ov] for r in FOOTW])
 
 EXT = dict(foot=FOOTW, garage=GAR, gdoor=[g["doorW"], g["doorH"], g["door"]], link=LINK, pergola=PERG, posts=POSTS,
-           pcols=PCOLS, proof=PROOF, land=LAND, roof=ROOF, chimney=tp([2650, 9000]), center=tp([8000, 9000]),
+           pcols=PCOLS, proof=PROOF, land=LAND, roof=ROOF, chimney=tp([2950, 9000]), center=tp([8000, 9000]),
            entry=tp([10312, 17500]), ceil=FOOTW)
 
 js = []
