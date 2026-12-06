@@ -1182,8 +1182,9 @@ void main(){vec3 d=normalize(vD),s=normalize(sd);float h=max(d.y,0.),se=s.y,cs=d
   const boxes=WALLS.map(([x,y,w,h],i)=>[x,y,w,h,0,WH(i)]);const glass=[],block=WALLS.slice();
   OPEN.forEach(([x,y,w,h,t,sill,top,fl],oi)=>{const Hw=wallAt(x,y,w,h),L=Math.max(w,h),V=h>w,a0=V?y:x;
     if(t==="d")boxes.push([x,y,w,h,(top||1970)+80,Hw]);
-    if(t==="w"){boxes.push([x,y,w,h,0,sill],[x,y,w,h,top,Hw]);glass.push([x,y,w,h,sill,top,L>=1400?[Math.round(a0+L/2)]:[],0,fl,oi]);block.push([x,y,w,h]);}
-    if(t==="g"){boxes.push([x,y,w,h,top,Hw]);glass.push([x,y,w,h,0,top,[Math.round(a0+L/2)],0,fl,oi]);}});
+    const one=fl&&fl.split===0; // jedno krídlo / pevné sklo
+    if(t==="w"){boxes.push([x,y,w,h,0,sill],[x,y,w,h,top,Hw]);glass.push([x,y,w,h,sill,top,L>=1400&&!one?[Math.round(a0+L/2)]:[],0,fl,oi]);block.push([x,y,w,h]);}
+    if(t==="g"){boxes.push([x,y,w,h,top,Hw]);glass.push([x,y,w,h,0,top,one?[]:[Math.round(a0+L/2)],0,fl,oi]);if(one)block.push([x,y,w,h]);}});
   const wallMat=new T.MeshStandardMaterial({color:0xfcfcfa,roughness:0.9,emissive:0x1c1c1b});
   const gm=mat(C3.glass,true),fm=new T.MeshStandardMaterial({color:0x6b4428,roughness:0.55,metalness:0}),sw=new T.MeshStandardMaterial({color:0xfafaf8,roughness:0.35});
   const bx=(x0,x1,y0,y1,z0,z1,m)=>{const o=new T.Mesh(new T.BoxGeometry(x1-x0,z1-z0,y1-y0),m);o.position.set((x0+x1)/2,(z0+z1)/2,(y0+y1)/2);o.receiveShadow=true;o.castShadow=!m.transparent;S.add(o);};
@@ -1741,7 +1742,7 @@ function inPoly(x,z,P,r){let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++
     if((yi>z)!==(yj>z)&&x<(xj-xi)*(z-yi)/(yj-yi)+xi)ins=!ins;
     const dx=xj-xi,dy=yj-yi,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-xi)*dx+(z-yi)*dy)/l));if(Math.hypot(x-xi-t*dx,z-yi-t*dy)<r)return true;}return ins;}
 function hits(x,z){const r=180,B=v3.block.slice();for(const[i]of DOORS)if(v3.openSt["door"+i]===false)B.push(OPEN[i].slice(0,4));
-  OPEN.forEach(([gx,gy,gw,gh,t],oi)=>{if(t!=="g")return;const m=gx+gw/2;B.push([m,gy,gx+gw-m,gh]);if(!v3.openSt["ter"+oi])B.push([gx,gy,m-gx,gh]);});
+  OPEN.forEach(([gx,gy,gw,gh,t,,,fl],oi)=>{if(t!=="g")return;if(fl&&fl.split===0){B.push([gx,gy,gw,gh]);return;}const m=gx+gw/2;B.push([m,gy,gx+gw-m,gh]);if(!v3.openSt["ter"+oi])B.push([gx,gy,m-gx,gh]);});
   for(const[wx,wy,ww,wh]of B){if(x+r>wx&&x-r<wx+ww&&z+r>wy&&z-r<wy+wh)return true;}
   for(const P of v3.obst||[])if(inPoly(x,z,P,150))return true;return false;}
 function loop3d(t){

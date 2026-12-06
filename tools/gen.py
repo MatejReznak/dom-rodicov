@@ -80,6 +80,8 @@ for o in H["openings"]:
         flags["entry"] = 1; t = "d"
     if o.get("glass"):
         flags["glass"] = 1
+    if "split" in o:
+        flags["split"] = o["split"]          # 0 = jedno krídlo / pevné sklo bez priečky
     sill = o.get("sill", 0)
     top = o.get("top", 1970)
     OPEN.append([x, y, w, h, t, sill, top, flags])
@@ -114,7 +116,7 @@ pg = H["pergola"]; PERG = T(pg["r"]); POSTS = [tp(p) for p in pg["posts"]]
 po = H["portico"]; PCOLS = [T(c) for c in po["cols"]]; PROOF = T(po["roof"])
 LAND = T([8500, 15000, 3625, 1450])                                # závetrie – dlažba 40×40
 PATH = T([10900, 16450, 1300, 1300])                               # chodník k bránke
-PAVE = T([-7600, 15000, 7600, 3300])                               # dlažba pred garážou
+PAVE = T([-8600, 15000, 8600, 3300])                               # dlažba pred garážou
 ROOFR = [T(r) for r in [[6000, 0, 10000, 15000], [0, 9000, 16000, 6000]]]   # valby: obdĺžnik A, krídlo B (cez celý dom)
 
 # ---------- masky ----------
@@ -161,7 +163,7 @@ terr, pave, grav, grass = mask(), mask(), mask(), mask()
 dT, dP, dG, dS = (ImageDraw.Draw(m) for m in (terr, pave, grav, grass))
 rect(dT, PERG); rect(dT, LAND); rect(dT, PATH)
 rrect(dP, PAVE, 2200)
-rect(dP, T([-7600, 15000, 7600, 1400]))       # rovný okraj pri garáži
+rect(dP, T([-8600, 15000, 8600, 1400]))       # rovný okraj pri garáži
 occupied = mask(); dO = ImageDraw.Draw(occupied)
 for r in FOOTW + [GAR, LINK]:
     rect(dO, r)
@@ -241,7 +243,7 @@ def hatch(r, col=(205, 200, 190), step=12):
         d.line([a, b], fill=col, width=1)
 
 
-R(T([-7600, 15000, 7600, 3300]), fill=(236, 233, 227)); hatch(T([-7600, 15000, 7600, 3300]))
+R(PAVE, fill=(236, 233, 227)); hatch(PAVE)
 R(PERG, fill=(236, 240, 244), outline=(120, 135, 150), width=2)
 R(LAND, fill=(236, 240, 244), outline=(150, 160, 170)); R(PATH, fill=(236, 240, 244), outline=(150, 160, 170))
 for p in POSTS:

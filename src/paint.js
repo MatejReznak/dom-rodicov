@@ -29,7 +29,7 @@ function paintFaces(){if(paintFaces.c)return paintFaces.c;const F=[],tol=35,TOP=
         if(b1-b0<20)continue;
         if(!op){rects.push([b0,b1,0,TOP]);continue;}
         const[ , , , ,t,sill,top]=op;if(t==="w"){if(sill>0)rects.push([b0,b1,0,sill]);if(top<TOP)rects.push([b0,b1,top,TOP]);feats.add("okno");}
-        else if(t==="g"){if(top<TOP)rects.push([b0,b1,top,TOP]);feats.add("dvere na terasu");}else{const tt=(top||1970)+80;if(tt<TOP)rects.push([b0,b1,tt,TOP]);feats.add(op[7]&&op[7].entry?"vchodové dvere":"dvere");}}
+        else if(t==="g"){if(top<TOP)rects.push([b0,b1,top,TOP]);feats.add(op[7]&&op[7].split===0?"veľké okno":"dvere na terasu");}else{const tt=(top||1970)+80;if(tt<TOP)rects.push([b0,b1,tt,TOP]);feats.add(op[7]&&op[7].entry?"vchodové dvere":"dvere");}}
       if(!rects.length)continue;const L=a1-a0,A=rects.reduce((s,[p,q2,z0,z1])=>s+(q2-p)*(z1-z0),0)/1e6;
       F.push({id:`${R.id}:${sd}:${Math.round(c)}`,room:R.id,rn:R.n,side:sd,name:`${R.n} – ${SIDE_N[sd]} stena`+(feats.size?` (${[...feats].join(", ")})`:"")+(L<900?" – malý úsek":""),hor,c,n,rects,area:A});}}
   return paintFaces.c=F;}
