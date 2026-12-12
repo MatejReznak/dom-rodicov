@@ -256,7 +256,7 @@ function parts3(it){
     for(const zz of[z+200,z+h-200])for(const a of[x0+40,L-x0-40])out.push({P:sideR(it,s,0,D-70,a-15,a+15),z:zz,h:30,col:0x2a2c2f});
     out.push({cyl:[...mid(sideR(it,s,D-40,D-38,x0+15,x0+17)),11,z-110,110],col:0xb9bec3});out.push({cyl:[...mid(sideR(it,s,D-40,D-38,L-x0-17,L-x0-15)),11,z-110,110],col:0xb9bec3});
     return out;}
-  if(it.kind==="predstena"){const P0=footP(it);out.push({P:P0,z,h,col:it.tc==="floral"?"floral":it.tc?(String(it.tc).startsWith("wood:")?it.tc:lin(it.tc)):"wet"});if(Array.isArray(it.band)&&it.band.length){const BS=typeof it.band[0]==="number"?[it.band]:it.band,PB=insetPoly(P0,-3);for(const[b0,b1]of BS)out.push({P:PB,z:b0,h:b1-b0,col:lin(it.bc||0x1e1a19)});}return out;}
+  if(it.kind==="predstena"){const P0=footP(it);out.push({P:P0,z,h,col:it.tc==="floral"?"floral":it.tc?(String(it.tc).startsWith("wood:")?it.tc:lin(it.tc)):"wet"});if(Array.isArray(it.band)&&it.band.length){const BS=typeof it.band[0]==="number"?[it.band]:it.band,PB=insetPoly(P0,-3);for(const[b0,b1]of BS){const q0=Math.max(b0,z+1),q1=Math.min(b1,z+h-1);if(q1>q0)out.push({P:PB,z:q0,h:q1-q0,col:lin(it.bc||0x141110)});}}return out;}
   if(it.kind==="niche"||it.kind==="wc"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),Wd=0xdfc195;
     if(it.kind==="niche"){const T=18;poly(sideR(it,s,0,D,0,L),z,T,Wd);poly(sideR(it,s,0,D,0,L),z+h-T,T,Wd);poly(sideR(it,s,0,D,0,T),z,h,Wd);poly(sideR(it,s,0,D,L-T,L),z,h,Wd);poly(sideR(it,s,0,10,0,L),z,h,Wd);return out;}
     const B=mid(sideR(it,s,0,1,L/2-1,L/2+1)),F=mid(sideR(it,s,D-1,D,L/2-1,L/2+1)),fx=F[0]-B[0],fy=F[1]-B[1],fl=Math.hypot(fx,fy)||1;
@@ -296,8 +296,7 @@ function parts3(it){
     poly(sideR(it,s,0,t,0,L),z,h-40,PC);poly(sideR(it,s,D-t,D,0,L),z,h-40,PC);poly(sideR(it,s,t,D-t,0,t),z,h-40,PC);poly(sideR(it,s,t,D-t,L-t,L),z,h-40,PC);
     poly(sideR(it,s,rim,D-rim,rim,L-rim),z+h-dep,dep-50,C3.white,0,{fin:"ceramic"});
     for(const R of[sideR(it,s,0,rim,0,L),sideR(it,s,D-rim,D,0,L),sideR(it,s,rim,D-rim,0,rim),sideR(it,s,rim,D-rim,L-rim,L)])poly(R,z+h-40,40,C3.white,0,{fin:"ceramic"});
-    const fa=it.fa!=null?+it.fa:L/2;poly(sideR(it,s,-40,0,fa-80,fa+80),z+h+140,45,C3.chrome);poly(sideR(it,s,-10,150,fa-11,fa+11),z+h+150,22,C3.chrome);
-    poly(sideR(it,s,-30,0,fa+140,fa+170),z+h+150,600,C3.chrome);return out;}
+    const fa=it.fa!=null?+it.fa:L/2;for(const da of[-60,60])poly(sideR(it,s,0,30,fa+da-18,fa+da+18),z+h+122,36,C3.chrome,8);poly(sideR(it,s,26,66,fa-110,fa+110),z+h+120,40,C3.chrome,16);poly(sideR(it,s,40,175,fa-12,fa+12),z+h+104,22,C3.chrome,6);return out;}
   if(it.type==="circle"){const r=it.w/2,cx=it.x+r,cy=it.y+r;
     if(/vaj[ií]čk/.test(n)){out.push({eggchair:[cx,cy,r,z,h]});}
     else if(it.kind==="stool"){const sz=Math.max(400,h-280);for(let k=0;k<4;k++){const a=Math.PI/4+k*Math.PI/2;out.push({cyl:[cx+Math.cos(a)*r*0.62,cy+Math.sin(a)*r*0.62,16,z,sz],col:C3.oak});}
@@ -379,7 +378,12 @@ function parts3(it){
     else{const gx0=30,gx1=it.w*0.7;out.push({P:rectP(it,gx0,8,gx1-gx0,10),z:z+h,h:2050,col:C3.glass,glass:true});
     poly(rectP(it,gx0,4,gx1-gx0,18),z+h+1990,20,BK);poly(rectP(it,gx0-4,4,24,18),z+h,2000,BK);}
     let k=-1;if(it.mk!=null)k=+it.mk;else for(const i of[2,3,1]){const S=[[it.w/2,-80],[it.w/2,it.h+80],[-80,it.h/2],[it.w+80,it.h/2]][i];const[[px,py]]=rot2(it,[[it.x+S[0],it.y+S[1]]]);if(nearWall(px,py,80)){k=i;break;}}if(k<0)k=2;
-    const MX=it.variant==="L"?C3.chrome:BK;const Lk=lenOf(it,k),c=Lk/2;
+    if(it.variant==="L"){const Lk=lenOf(it,k),a=it.mxa!=null?+it.mxa:Lk-350,mz=z+h+(+it.mz||1000),CH=C3.chrome; // nástenná termostatická batéria (len batéria, bez tyče)
+      for(const da of[-115,115])poly(sideR(it,k,0,34,a+da-22,a+da+22),mz-22,44,CH,8);
+      poly(sideR(it,k,30,76,a-150,a+150),mz-21,42,CH,18);
+      for(const da of[-178,148])poly(sideR(it,k,24,82,a+da,a+da+30),mz-32,64,CH,12);
+      poly(sideR(it,k,40,66,a+60,a+86),mz-70,50,CH,6);return out;}
+    const MX=BK;const Lk=lenOf(it,k),c=Lk/2;
     poly(sideR(it,k,35,65,c-15,c+15),z+h+950,1200,MX);poly(sideR(it,k,15,75,c-70,c+70),z+h+1000,110,MX);
     poly(sideR(it,k,35,255,c-10,c+10),z+h+2130,20,MX);poly(sideR(it,k,75,355,c-140,c+140),z+h+2110,12,MX);
     poly(sideR(it,k,45,85,c+120,c+150),z+h+1150,260,MX);return out;}
