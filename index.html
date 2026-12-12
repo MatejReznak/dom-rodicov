@@ -1270,7 +1270,14 @@ function parts3(it){
       for(const da of[-115,115])poly(sideR(it,k,0,34,a+da-22,a+da+22),mz-22,44,CH,8);
       poly(sideR(it,k,30,76,a-150,a+150),mz-21,42,CH,18);
       for(const da of[-178,148])poly(sideR(it,k,24,82,a+da,a+da+30),mz-32,64,CH,12);
-      poly(sideR(it,k,40,66,a+60,a+86),mz-70,50,CH,6);return out;}
+      poly(sideR(it,k,40,66,a+60,a+86),mz-70,50,CH,6);
+      {const r=it.rla!=null?+it.rla:a-360,z0=z+h+700,z1=z+h+2000; // posuvná tyč s ručnou sprchou (vľavo od batérie)
+       for(const zz of[z0,z1-40])poly(sideR(it,k,0,48,r-16,r+16),zz,40,CH,8);
+       poly(sideR(it,k,36,62,r-13,r+13),z0+10,z1-z0-20,CH,10);
+       poly(sideR(it,k,30,80,r-28,r+28),z+h+1520,60,CH,10);                     // posuvný držiak
+       poly(sideR(it,k,70,100,r+20,r+50),z+h+1480,240,CH,12);                   // rúčka
+       poly(sideR(it,k,80,112,r+5,r+125),z+h+1720,150,CH,40);}                  // hlavica
+      return out;}
     const MX=BK;const Lk=lenOf(it,k),c=Lk/2;
     poly(sideR(it,k,35,65,c-15,c+15),z+h+950,1200,MX);poly(sideR(it,k,15,75,c-70,c+70),z+h+1000,110,MX);
     poly(sideR(it,k,35,255,c-10,c+10),z+h+2130,20,MX);poly(sideR(it,k,75,355,c-140,c+140),z+h+2110,12,MX);
