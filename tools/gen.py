@@ -82,6 +82,8 @@ for o in H["openings"]:
         flags["glass"] = 1
     if "split" in o:
         flags["split"] = o["split"]          # 0 = jedno krídlo / pevné sklo bez priečky
+    if "dc" in o:
+        flags["dc"] = int(o["dc"].lstrip("#"), 16)   # farba krídla a zárubne
     sill = o.get("sill", 0)
     top = o.get("top", 1970)
     OPEN.append([x, y, w, h, t, sill, top, flags])
@@ -218,7 +220,38 @@ js.append(f"const PAVEMASK={J(durl(rgba(pave)))};")
 js.append(f"const GRASSMASK={J(durl(rgba(grass)))},GRAVMASK={J(durl(rgba(grav)))};")
 js.append(f"const FLOORMASK={J(durl(rgba(fm)))}; // parkety")
 js.append(f"const WETMASK={{tile:{J(durl(rgba(wm)))}}}; // dlažba v miestnostiach")
-js.append("const WETFACES={};")
+# obklad stien po strop v miestnostiach s "walltile": [o, a0, a1, c, n, z0, z1] (z0/z1 = výška od-do; otvory vynechané)
+WETF = {}
+for r in H["rooms"]:
+    if not r.get("walltile"):
+        continue
+    F = []
+    for (x, y, w, hh) in r["r"]:
+        for hor, c, a0, a1, n in [(1, y, x, x + w, 1), (1, y + hh, x, x + w, -1), (0, x, y, y + hh, 1), (0, x + w, y, y + hh, -1)]:
+            cuts = []
+            for o in H["openings"]:
+                ox, oy, ow, oh = o["x"], o["y"], o["w"], o["h"]
+                if hor and ow >= oh and (abs(oy + oh - c) < 30 or abs(oy - c) < 30) and ox < a1 and ox + ow > a0:
+                    cuts.append((max(ox, a0), min(ox + ow, a1), o))
+                if not hor and oh > ow and (abs(ox + ow - c) < 30 or abs(ox - c) < 30) and oy < a1 and oy + oh > a0:
+                    cuts.append((max(oy, a0), min(oy + oh, a1), o))
+            pos = a0
+            off = OX if hor else OY
+            cw = (OY if hor else OX)
+            for c0, c1, o in sorted(cuts, key=lambda q: q[0]) + [(a1, a1, None)]:
+                if c0 > pos + 1:
+                    F.append(["h" if hor else "v", pos + off, c0 + off, c + cw, n, 0, H["ceil"]])
+                if o is not None:
+                    if o["t"] in "de":
+                        F.append(["h" if hor else "v", c0 + off, c1 + off, c + cw, n, o.get("top", 1970) + 80, H["ceil"]])
+                    else:
+                        if o.get("sill", 0) > 0:
+                            F.append(["h" if hor else "v", c0 + off, c1 + off, c + cw, n, 0, o["sill"]])
+                        if o.get("top", 2350) < H["ceil"]:
+                            F.append(["h" if hor else "v", c0 + off, c1 + off, c + cw, n, o["top"], H["ceil"]])
+                pos = max(pos, c1)
+    WETF[r["id"]] = F
+js.append(f"const WETFACES={J(WETF)};")
 js.append(f"const PLOT=[[0,0],[{W_MM},0],[{W_MM},{H_MM}],[0,{H_MM}]];")
 js.append(f"const HX={J(EXT)}; // exteriér: strecha, garáž, pergola, závetrie")
 open("src/gen.js", "w").write("\n".join(js) + "\n")

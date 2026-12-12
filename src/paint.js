@@ -20,7 +20,8 @@ function paintLabel(c){if(!c)return "biela (pôvodná)";if(c.n)return c.n;return
 // steny miestností: úseky okrajov obdĺžnikov miestnosti, pri ktorých je stena alebo otvor (nad / pod oknom, nad dverami)
 function paintFaces(){if(paintFaces.c)return paintFaces.c;const F=[],tol=35,TOP=CEIL;
   const bands=[...WALLS.map(w=>({r:w,op:null})),...OPEN.map(o=>({r:o,op:o}))];
-  for(const R of HROOMS)for(const q of R.r){const[x,y,w,h]=q;
+  for(const R of HROOMS){if(typeof WETFACES!=="undefined"&&WETFACES[R.id])continue; // obložené po strop – nemaľuje sa
+  for(const q of R.r){const[x,y,w,h]=q;
     for(const sd of["t","b","l","r"]){const hor=sd==="t"||sd==="b",c=sd==="t"?y:sd==="b"?y+h:sd==="l"?x:x+w,a0=hor?x:y,a1=hor?x+w:y+h,n=sd==="t"?[0,1]:sd==="b"?[0,-1]:sd==="l"?[1,0]:[-1,0];
       const rects=[];let feats=new Set();
       for(const{r,op}of bands){const[bx,by,bw,bh]=r;let face,b0,b1;
@@ -31,7 +32,7 @@ function paintFaces(){if(paintFaces.c)return paintFaces.c;const F=[],tol=35,TOP=
         const[ , , , ,t,sill,top]=op;if(t==="w"){if(sill>0)rects.push([b0,b1,0,sill]);if(top<TOP)rects.push([b0,b1,top,TOP]);feats.add("okno");}
         else if(t==="g"){if(top<TOP)rects.push([b0,b1,top,TOP]);feats.add(op[7]&&op[7].split===0?"veľké okno":"dvere na terasu");}else{const tt=(top||1970)+80;if(tt<TOP)rects.push([b0,b1,tt,TOP]);feats.add(op[7]&&op[7].entry?"vchodové dvere":"dvere");}}
       if(!rects.length)continue;const L=a1-a0,A=rects.reduce((s,[p,q2,z0,z1])=>s+(q2-p)*(z1-z0),0)/1e6;
-      F.push({id:`${R.id}:${sd}:${Math.round(c)}`,room:R.id,rn:R.n,side:sd,name:`${R.n} – ${SIDE_N[sd]} stena`+(feats.size?` (${[...feats].join(", ")})`:"")+(L<900?" – malý úsek":""),hor,c,n,rects,area:A});}}
+      F.push({id:`${R.id}:${sd}:${Math.round(c)}`,room:R.id,rn:R.n,side:sd,name:`${R.n} – ${SIDE_N[sd]} stena`+(feats.size?` (${[...feats].join(", ")})`:"")+(L<900?" – malý úsek":""),hor,c,n,rects,area:A});}}}
   return paintFaces.c=F;}
 function paintColor(id){const p=paintMap[id];return p&&p.c||PWHITE;}
 function buildPaint(S){const T=THREE;if(v3.paintG){S.remove(v3.paintG);v3.paintG.traverse(o=>{if(o.geometry)o.geometry.dispose();});}

@@ -105,7 +105,7 @@ const PRESETS=[
  ["Kuchyňa",[["Kuchynská linka",2400,600],["Rohová linka L",2400,1800,600],["Rohová špajza",1000,1000,700,"pantry"],["Trojuholníková skrinka",600,600,0,"tri"],["Sporák / varná doska",600,600],["Rúra (vstavaná)",600,600],["Drez",800,600],["Chladnička",600,650],["Americká chladnička (dvojdverová)",910,720,0,"fridge2"],["Umývačka",600,600],["Ostrovček",1200,900],["Jedálenský stôl",1400,800],["Stolička",450,450],["Barová stolička",400,400,0,"stool"]]],
  ["Spálňa a izby",[["Posteľ 160",1600,2000],["Posteľ 180",1800,2000],["Posteľ 90",900,2000],["Nočný stolík",450,400],["Trojuholníková skrinka",600,600,0,"tri"],["Skriňa",2000,600],["Komoda",1200,450],["Pracovný stôl",1200,600],["Kancelárska stolička",600,600]]],
  ["Záhrada a terasa",[["Vírivka štvorcová",2000,2000,0,"spa"],["Vírivka okrúhla",2000,2000,0,"circle"],["Záhradná sedačka",1800,800],["Lehátko",700,1900],["Závesné kreslo vajíčko",1040,1040,0,"stool"],["Vyvýšený záhon 120×80",1200,800,0,"bed"],["Vyvýšený záhon 200×100",2000,1000,0,"bed"],["Vyvýšený záhon 300×120",3000,1200,0,"bed"]]],
- ["Kúpeľňa a predsieň",[["Umývadlo so skrinkou 60",600,460,0,"sink"],["Umývadlo so skrinkou 80",800,460,0,"sink"],["Umývadlo 55",550,420,0,"sink"],["Walk-in sprcha 120×90",1200,900,0,"shower"],["Walk-in sprcha 140×90",1400,900,0,"shower"],["Zrkadlo nástenné",800,30,0,"mirror"],["Zrkadlo stojacie",600,350,0,"mirror"],["Práčka",600,600],["Sušička",600,600],["Botník",800,350],["Šatníková skriňa",1500,600]]]
+ ["Kúpeľňa a predsieň",[["Umývadlo so skrinkou 60",600,460,0,"sink"],["WC závesné",370,560,0,"wc"],["Bidet závesný",360,540,0,"bidet"],["Vaňa 170×75",1700,750,0,"bathtub"],["Vaňa 180×80",1800,800,0,"bathtub"],["Rebríkový radiátor 50",500,100,0,"towel"],["Predstena / priečka (obklad)",1000,150,0,"predstena"],["Umývadlo so skrinkou 80",800,460,0,"sink"],["Umývadlo 55",550,420,0,"sink"],["Walk-in sprcha 120×90",1200,900,0,"shower"],["Walk-in sprcha 140×90",1400,900,0,"shower"],["Zrkadlo nástenné",800,30,0,"mirror"],["Zrkadlo stojacie",600,350,0,"mirror"],["Práčka",600,600],["Sušička",600,600],["Botník",800,350],["Šatníková skriňa",1500,600]]]
 ];
 const EXAMPLES=[];
 let items=[], sel=null, tool="select", hist=[], showAnnot=true, step=10, showNames=true, showDims=true, showLines=true;
@@ -382,8 +382,8 @@ function renderPanel(){
   if(it) q('#p-del').onclick=()=>{push();items=items.filter(i=>i!==it);sel=null;changed();};
   panel.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
     const [gi,pi]=b.dataset.preset.split(".").map(Number); const p=PRESETS[gi][1][pi]; push();
-    const n={id:uid(),type:p[4]==="tri"?"tri":p[4]==="pantry"?"pantry":(p[4]==="circle"||p[4]==="stool"?"circle":(p[3]?"L":"rect")),kind:(p[4]==="spa"||p[4]==="fridge2"||p[4]==="tv"||p[4]==="mirror"||p[4]==="shower"||p[4]==="sink"||p[4]==="stool"||p[4]==="bed")?p[4]:undefined,name:p[0],w:p[1],h:p[2],x:snap(vb.x+vb.w/2-p[1]/2),y:snap(vb.y+vb.h/2-p[2]/2)};
-    if(p[3]){n.d=p[3];n.o=0;} if(p[4]==="pantry"){n.db=n.dl=p[3];} if(p[4]==="tri")n.o=0; if(p[4]&&p[4].startsWith("set:")){n.kind="set";n.variant=p[4].slice(4);} if(p[4]==="fridge2")n.o=0;
+    const n={id:uid(),type:p[4]==="tri"?"tri":p[4]==="pantry"?"pantry":(p[4]==="circle"||p[4]==="stool"?"circle":(p[3]?"L":"rect")),kind:(p[4]==="spa"||p[4]==="fridge2"||p[4]==="tv"||p[4]==="mirror"||p[4]==="shower"||p[4]==="sink"||p[4]==="stool"||p[4]==="bed"||p[4]==="wc"||p[4]==="bidet"||p[4]==="bathtub"||p[4]==="predstena")?p[4]:p[4]==="towel"?"radiator":undefined,name:p[0],w:p[1],h:p[2],x:snap(vb.x+vb.w/2-p[1]/2),y:snap(vb.y+vb.h/2-p[2]/2)};
+    if(p[3]){n.d=p[3];n.o=0;} if(p[4]==="pantry"){n.db=n.dl=p[3];} if(p[4]==="tri")n.o=0; if(p[4]&&p[4].startsWith("set:")){n.kind="set";n.variant=p[4].slice(4);} if(p[4]==="fridge2")n.o=0; if(p[4]==="towel")n.variant="t";
     items.push(n); sel=n.id; setTool("select"); changed();
   });
   q('#o-snap').onchange=e=>{step=e.target.checked?50:10;save(true);};
