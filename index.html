@@ -695,7 +695,7 @@ const CEIL=2600, SILL=850, WTOP=2350, DTOP=2050, EYE=1640;
 const WALLS=[[19500,2500,1800,300],[23500,2500,2000,300],[27700,2500,1800,300],[29200,2800,300,3895],[29200,7195,300,1305],[29200,9750,300,2035],[29200,12385,300,315],[29200,13300,300,4200],[13500,17200,1875,300],[18375,17200,2125,300],[21875,17200,1375,300],[24375,17200,2450,300],[28325,17200,875,300],[13500,11500,300,5700],[15800,11500,1700,300],[19500,2800,300,4835],[19500,9225,300,2575],[19800,6480,3685,115],[24285,6480,1040,115],[26125,6480,3075,115],[24375,2800,250,3680],[23065,6595,115,1010],[23065,8405,115,2230],[19800,10635,3380,250],[24375,7795,895,115],[26070,7795,3130,115],[24375,7910,250,2725],[24375,10635,4825,250],[26255,6595,115,20],[26255,7215,115,580],[25700,10885,250,1715],[25950,12485,790,115],[27340,12485,1860,115],[27445,12600,115,100],[27445,13300,115,500],[25950,13800,200,115],[26950,13800,2250,115],[25700,13800,250,3400],[22365,14495,855,115],[24220,14495,1480,115],[23065,14610,115,2590],[19550,14495,250,2705]];
 const WALLX=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],WALLXE={"0":[1,0],"1":[0,0],"2":[0,1],"3":[1,0],"4":[0,0],"5":[0,0],"6":[0,0],"7":[0,1],"8":[1,0],"9":[0,0],"10":[0,0],"11":[0,0],"12":[0,1],"13":[1,1],"14":[0,0],"15":[1,0],"16":[0,1]}; // obvodové steny (fasáda), [začiatok, koniec] je roh
 const TSLAB=null,SLANT=null,SLANTB=[];
-const OPEN=[[21300,2500,2200,300,"w",850,2350,{"in":1}],[25500,2500,2200,300,"w",850,2350,{"in":1}],[19500,7635,300,1590,"w",850,2350,{"split":0,"in":1}],[13800,11500,2000,300,"g",0,2350,{"split":0,"in":1}],[17500,11500,2000,300,"g",0,2350,{"in":1}],[15375,17200,3000,300,"w",850,2350,{"in":-1}],[20500,17200,1375,300,"w",1000,2350,{"in":-1}],[23250,17200,1125,300,"d",0,2350,{"entry":1}],[26825,17200,1500,300,"w",850,2350,{"split":0,"in":-1}],[29200,6695,300,500,"w",1700,2350,{"in":-1}],[29200,8500,300,1250,"w",1700,2350,{"in":-1}],[29200,11785,300,600,"w",1700,2350,{"in":-1}],[29200,12700,300,600,"w",1700,2350,{"in":-1}],[23485,6480,800,115,"d",0,1970,{}],[25325,6480,800,115,"d",0,1970,{}],[26255,6615,115,600,"d",0,1970,{}],[23065,7605,115,800,"d",0,1970,{}],[25270,7795,800,115,"d",0,1970,{"dc":4008994}],[26740,12485,600,115,"d",0,1970,{}],[27445,12700,115,600,"d",0,1970,{}],[26150,13800,800,115,"d",0,1970,{}],[23220,14495,1000,115,"d",0,1970,{"glass":1}]]; // [x,y,w,h,typ(w okno, g presklené dvere, d dvere),parapet,nadpražie,{entry,glass}]
+const OPEN=[[21300,2500,2200,300,"w",850,2350,{"in":1}],[25500,2500,2200,300,"w",850,2350,{"in":1}],[19500,7635,300,1590,"w",850,2350,{"split":0,"in":1}],[13800,11500,2000,300,"g",0,2350,{"split":0,"in":1}],[17500,11500,2000,300,"g",0,2350,{"in":1}],[15375,17200,3000,300,"w",850,2350,{"in":-1}],[20500,17200,1375,300,"w",1000,2350,{"in":-1}],[23250,17200,1125,300,"d",0,2350,{"entry":1,"dc":"wood:wenge"}],[26825,17200,1500,300,"w",850,2350,{"split":0,"in":-1}],[29200,6695,300,500,"w",1700,2350,{"in":-1}],[29200,8500,300,1250,"w",1700,2350,{"in":-1}],[29200,11785,300,600,"w",1700,2350,{"in":-1}],[29200,12700,300,600,"w",1700,2350,{"in":-1}],[23485,6480,800,115,"d",0,1970,{"dc":"wood:wenge"}],[25325,6480,800,115,"d",0,1970,{"dc":"wood:wenge"}],[26255,6615,115,600,"d",0,1970,{"dc":"wood:wenge"}],[23065,7605,115,800,"d",0,1970,{"dc":"wood:wenge"}],[25270,7795,800,115,"d",0,1970,{"dc":"wood:wenge"}],[26740,12485,600,115,"d",0,1970,{"dc":"wood:wenge"}],[27445,12700,115,600,"d",0,1970,{"dc":"wood:wenge"}],[26150,13800,800,115,"d",0,1970,{"dc":"wood:wenge"}],[23220,14495,1000,115,"d",0,1970,{"glass":1,"dc":"wood:wenge"}]]; // [x,y,w,h,typ(w okno, g presklené dvere, d dvere),parapet,nadpražie,{entry,glass}]
 const DOORW=0xffffff;
 const DOORS=[[7,"l",-1],[13,"r",-1],[14,"l",-1],[15,"l",1],[16,"l",-1],[17,"l",1],[18,"l",-1],[19,"l",1],[20,"l",1],[21,"l",-1]];
 const ROOMS=[["Predsieň",23180,25700,14610,17200,{}],["Pracovňa",25950,29200,13915,17200,{}],["Kúpeľňa",24625,29200,7910,10635,{}],["Kotolňa",26370,29200,6595,7795,{}],["Detská izba 1.05",24625,29200,2800,6480,{}],["Detská izba 1.06",19800,24375,2800,6480,{}],["Spálňa rodičov",19800,23065,6595,10635,{}],["Chodba 1.08",23180,24375,7795,10885,{}],["Chodba 1.09",25700,27445,12600,13800,{}],["Špajza",25950,29200,10885,12485,{}],["WC",27560,29200,12600,13800,{}],["Jedáleň",19800,25700,10885,14495,{}],["Kuchyňa",19800,22365,14495,17200,{}],["Obývačka",13800,19550,11800,17200,{}]];
@@ -896,6 +896,7 @@ function doorParts(){const out=[],K=0x111111,F=40,T=40;
     const R=(u0,u1,v0,v1)=>{if(hor){const Y=sw>0?[y+h+v0,y+h+v1]:[y-v1,y-v0];return[x+u0,Y[0],u1-u0,Y[1]-Y[0]];}const X=sw>0?[x+w+v0,x+w+v1]:[x-v1,x-v0];return[X[0],y+u0,X[1]-X[0],u1-u0];};
     const P=(u,v)=>hor?[x+u,sw>0?y+h+v:y-v]:[sw>0?x+w+v:x-v,y+u];
     out.push([...R(0,F,-D,0),0,top,W],[...R(L-F,L,-D,0),0,top,W],[...R(0,L,-D,0),top-F,top,W]); // zárubňa
+    if(fl.dc!=null&&!fl.entry)for(const[v0,v1]of[[0,12],[-D-12,-D]])out.push([...R(-60,F,v0,v1),0,top+60,W],[...R(L-F,L+60,v0,v1),0,top+60,W],[...R(-60,L+60,v0,v1),top,top+60,W]); // obložky
     const lw=L-2*F-6,lu=lo?F:L-F-T,pu=lo?lu:lu+T,pv=P(pu,0),hv=lw-75;
     const eu=hor?[1,0]:[0,1],ev=hor?[0,sw]:[sw,0],dc=lo?eu:[-eu[0],-eu[1]],s=ev[1]?dc[0]/ev[1]:-dc[1]/ev[0];
     const add=(r,z0,z1,c)=>out.push([...r,z0,z1,c,i,s,pv[0],pv[1]]);
@@ -914,6 +915,7 @@ function def3(it){const n=(it.name||"").toLowerCase();
   if(it.kind==="radiator")return it.variant==="h"?[150,600]:it.variant==="t"?[150,1400]:[150,1800];
   if(it.kind==="bidet")return[250,160];
   if(it.kind==="bathtub")return[0,600];
+  if(it.kind==="basin")return[0,850];
   if(it.kind==="bench")return[0,450];
   if(it.kind==="tallcab")return[500,1600];
   if(it.kind==="ac")return[2120,300];
@@ -1075,6 +1077,7 @@ function triDoors(it,n){let d=Array.isArray(it.td)?it.td.map(x=>({n:Math.max(1,M
   while(sum>n&&d.length){const l=d[d.length-1];if(l.n>1){l.n--;sum--;}else{d.pop();sum--;}}if(sum<n){if(d.length)d[d.length-1].n+=n-sum;else d=[{n,t:"open"}];}return d;}
 function triShelves(it){const h=h3(it);return it.ns>0?Math.round(it.ns):Math.max(1,Math.round((h-36)/370));}
 const SBOX=[["Ratanový box Granby 1000 l",1600,790,1050],["Keter Java 870 l (ratan, antracit)",1800,820,1000],["Keter Borneo 416 l (ratan)",1300,720,640],["Keter Comfy 270 l (ratan)",1170,570,580],["Keter Rattan 350 l (lavica)",1400,600,620],["Biohort StyleBox 210 – 990 l (tmavosivá metalíza)",2100,800,810,"metal"]];
+const LINC={};function lin(h){if(typeof h==="string")h=parseInt(h.replace("#",""),16);return LINC[h]??(LINC[h]=new THREE.Color(h).convertSRGBToLinear().getHex());}
 function parts3(it){
   const n=(it.name||"").toLowerCase(), z=z3(it), h=h3(it), out=[];
   const poly=(P,zz,hh,col,bev,o)=>out.push({P,z:zz,h:hh,col,bev,...(o||{})});
@@ -1141,28 +1144,42 @@ function parts3(it){
     for(const zz of[z+200,z+h-200])for(const a of[x0+40,L-x0-40])out.push({P:sideR(it,s,0,D-70,a-15,a+15),z:zz,h:30,col:0x2a2c2f});
     out.push({cyl:[...mid(sideR(it,s,D-40,D-38,x0+15,x0+17)),11,z-110,110],col:0xb9bec3});out.push({cyl:[...mid(sideR(it,s,D-40,D-38,L-x0-17,L-x0-15)),11,z-110,110],col:0xb9bec3});
     return out;}
-  if(it.kind==="predstena"){const P0=footP(it);out.push({P:P0,z,h,col:it.tc==="floral"?"floral":it.tc?parseInt(String(it.tc).slice(1),16):"wet"});if(Array.isArray(it.band)){const[b0,b1]=it.band;out.push({P:insetPoly(P0,-3),z:b0,h:b1-b0,col:it.bc?parseInt(String(it.bc).slice(1),16):0x3b2a22});}return out;}
+  if(it.kind==="predstena"){const P0=footP(it);out.push({P:P0,z,h,col:it.tc==="floral"?"floral":it.tc?(String(it.tc).startsWith("wood:")?it.tc:lin(it.tc)):"wet"});if(Array.isArray(it.band)&&it.band.length){const BS=typeof it.band[0]==="number"?[it.band]:it.band,PB=insetPoly(P0,-3);for(const[b0,b1]of BS)out.push({P:PB,z:b0,h:b1-b0,col:lin(it.bc||0x1e1a19)});}return out;}
   if(it.kind==="niche"||it.kind==="wc"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),Wd=0xdfc195;
     if(it.kind==="niche"){const T=18;poly(sideR(it,s,0,D,0,L),z,T,Wd);poly(sideR(it,s,0,D,0,L),z+h-T,T,Wd);poly(sideR(it,s,0,D,0,T),z,h,Wd);poly(sideR(it,s,0,D,L-T,L),z,h,Wd);poly(sideR(it,s,0,10,0,L),z,h,Wd);return out;}
     const B=mid(sideR(it,s,0,1,L/2-1,L/2+1)),F=mid(sideR(it,s,D-1,D,L/2-1,L/2+1)),fx=F[0]-B[0],fy=F[1]-B[1],fl=Math.hypot(fx,fy)||1;
     out.push({wcbowl:[B[0],B[1],Math.atan2(fx/fl,fy/fl),z,L,D]});
     const PL=it.fpc?parseInt(String(it.fpc).slice(1),16):0x141414,PB=it.fpc?0xaeb4ba:0x2a2a2a;poly(sideR(it,s,1,7,L/2-123,L/2+123),920,164,PL);poly(sideR(it,s,7,10,L/2-112,L/2-4),935,134,PB);poly(sideR(it,s,7,10,L/2+4,L/2+112),935,134,PB);return out;}
-  if(it.kind==="slidewr"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),AL=C3.chrome,hx=c=>parseInt(String(c).slice(1),16),GL=it.gc?hx(it.gc):0xe9dcc2,BD=it.bdc?hx(it.bdc):0x3a2a22,fr=22,zb0=z+(+it.b0||850),zb1=z+(+it.b1||1070);
-    poly(sideR(it,s,0,D-62,0,L),z,h,0xe6e0d4); // korpus
-    const half=L/2+20;for(const[a0,a1,d0,d1]of[[0,half,D-26,D-6],[L-half,L,D-52,D-32]]){ // 2 posuvné dvere: hliníkový rám, krémové sklo, tmavý pás
-      poly(sideR(it,s,d0,d1,a0,a0+fr),z,h,AL);poly(sideR(it,s,d0,d1,a1-fr,a1),z,h,AL);poly(sideR(it,s,d0,d1,a0,a1),z,fr*2,AL);poly(sideR(it,s,d0,d1,a0,a1),z+h-fr*2,fr*2,AL);
-      for(const[q0,q1,c]of[[z+fr*2,zb0,GL],[zb0,zb0+18,AL],[zb0+18,zb1-18,BD],[zb1-18,zb1,AL],[zb1,z+h-fr*2,GL]])poly(sideR(it,s,d0+4,d1-4,a0+fr,a1-fr),q0,q1-q0,c);}
+  if(it.kind==="slidewr"){const s0=it.bs!=null?+it.bs:backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),AL=lin(0xc3c8cc),GL=lin(it.gc||0xe9e1cf),BD=it.bdc?lin(it.bdc):"wood:wenge",WH=lin(0xf2f0eb),sb=18,
+      BANDS=Array.isArray(it.bands)?it.bands:[[600,840],[1010,1250]];
+    poly(sideR(it,s,0,D-70,sb,L-sb),z,h,lin(0xe6e0d4));                                   // korpus
+    poly(sideR(it,s,0,D,0,sb),z,h,WH);poly(sideR(it,s,0,D,L-sb,L),z,h,WH);              // biele bočnice
+    poly(sideR(it,s,0,D,sb,L-sb),z+h-60,60,WH);poly(sideR(it,s,D-62,D-2,sb,L-sb),z+h-90,30,AL); // horný vence a koľajnica
+    poly(sideR(it,s,D-62,D-2,sb,L-sb),z,12,AL);                                      // spodná koľajnica
+    const W2=(L-2*sb)/2+15,st=26,dv=12,zt=z+h-92,zb=z+14;
+    for(const[a0,a1,d0,d1]of[[sb,sb+W2,D-30,D-8],[L-sb-W2,L-sb,D-58,D-36]]){
+      poly(sideR(it,s,d0,d1,a0,a0+st),zb,zt-zb,AL);poly(sideR(it,s,d0,d1,a1-st,a1),zb,zt-zb,AL);poly(sideR(it,s,d0,d1,a0,a1),zb,40,AL);poly(sideR(it,s,d0,d1,a0,a1),zt-30,30,AL);
+      const cuts=[zb+40];for(const[b0,b1]of BANDS)cuts.push(z+b0,z+b1);cuts.push(zt-30);
+      for(let k=0;k<cuts.length-1;k++){const q0=cuts[k]+(k?dv/2:0),q1=cuts[k+1]-(k<cuts.length-2?dv/2:0);poly(sideR(it,s,d0+5,d1-5,a0+st,a1-st),q0,q1-q0,k%2?BD:GL);
+        if(k<cuts.length-2)poly(sideR(it,s,d0+2,d1-2,a0+st,a1-st),cuts[k+1]-dv/2,dv,AL);}}
     return out;}
-  if(it.kind==="bench"){const lg=it.w>=it.h,s=lg?0:2,L=lenOf(it,s),D=depOf(it,s),TK=it.bc?parseInt(String(it.bc).slice(1),16):0x9a5a2c,t=32,n=Math.max(3,Math.round(D/55));
+  if(it.kind==="bench"){const lg=it.w>=it.h,s=lg?0:2,L=lenOf(it,s),D=depOf(it,s),TK=it.bc?parseInt(String(it.bc).slice(1),16):"wood:teak",t=32,n=Math.max(3,Math.round(D/55));
     for(const a of[0,L-t])poly(sideR(it,s,0,D,a,a+t),z,h,TK);
     for(let i=0;i<n;i++){const d0=i*D/n+4,d1=(i+1)*D/n-4;poly(sideR(it,s,d0,d1,0,L),z+h-24,24,TK);poly(sideR(it,s,d0,d1,t,L-t),z+110,20,TK);}
     return out;}
-  if(it.kind==="tallcab"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),WG=it.wd?parseInt(String(it.wd).slice(1),16):0x4a3427,zm=z+h*0.62;
-    poly(sideR(it,s,0,D-18,0,L),z,h,0x2e221b);poly(sideR(it,s,D-18,D,2,L-2),z+2,zm-z-4,WG);poly(sideR(it,s,D-18,D,2,L-2),zm+2,z+h-zm-4,WG);
-    for(const zc of[zm-130,zm+30])poly(sideR(it,s,D,D+25,L-60,L-46),zc,100,C3.chrome);return out;}
+  if(it.kind==="tallcab"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),WG=it.wd||"wood:wenge",AL=0xc3c8cc,fr=Array.isArray(it.doors)?it.doors:[0.53,0.15],g=3;
+    poly(sideR(it,s,0,D-19,0,L),z,h,WG);
+    const zA=z+h-h*fr[0],zB=zA-h*fr[1];
+    for(const[q0,q1,hz]of[[zA,z+h,zA+50],[zB,zA,zB+50],[z,zB,zB-150]]){poly(sideR(it,s,D-19,D,g,L-g),q0+g,q1-q0-2*g,WG);poly(sideR(it,s,D,D+22,L-75,L-60),hz,16,AL,3);poly(sideR(it,s,D,D+22,L-150,L-60),hz,16,AL,3);}
+    return out;}
+  if(it.kind==="basin"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),WG=it.wd||"wood:wenge",AL=0xc3c8cc,cz=+it.cz||380,ct=z+h-150,cd=D-50,ci=25;
+    poly(sideR(it,s,0,cd-18,ci,L-ci),cz,ct-cz,WG);poly(sideR(it,s,cd-18,cd,ci+2,L-ci-2),cz+2,ct-cz-4,WG);    // skrinka + čelo zásuvky
+    poly(sideR(it,s,cd,cd+14,L*0.18,L*0.82),ct-62,18,AL,3);                                                       // dlhá úchytka
+    poly(sideR(it,s,0,D,0,L),ct,150,C3.white,22,{fin:"ceramic"});poly(sideR(it,s,90,D-55,60,L-60),z+h-2,3,0xe3e7ea); // keramické umývadlo
+    poly(sideR(it,s,30,60,L/2-18,L/2+18),z+h,140,C3.chrome);poly(sideR(it,s,30,170,L/2-11,L/2+11),z+h+120,22,C3.chrome);return out;}
   if(it.kind==="bidet"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),B=mid(sideR(it,s,0,1,L/2-1,L/2+1)),F=mid(sideR(it,s,D-1,D,L/2-1,L/2+1)),fx=F[0]-B[0],fy=F[1]-B[1],fl=Math.hypot(fx,fy)||1;
     out.push({wcbowl:[B[0],B[1],Math.atan2(fx/fl,fy/fl),z,L,D]});poly(sideR(it,s,45,75,L/2-15,L/2+15),z+159,110,C3.chrome);poly(sideR(it,s,45,165,L/2-10,L/2+10),z+250,18,C3.chrome);return out;}
-  if(it.kind==="bathtub"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),PC=it.pc?parseInt(String(it.pc).slice(1),16):0x3a2a20,t=20,rim=55,dep=380;
+  if(it.kind==="bathtub"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),PC=it.pc?(String(it.pc).startsWith("wood:")?it.pc:lin(it.pc)):"wood:wenge",t=20,rim=55,dep=380;
     // obklad vane (panel) – 4 strany, vnútri biela vaňa zapustená 50 mm pod lem
     poly(sideR(it,s,0,t,0,L),z,h-40,PC);poly(sideR(it,s,D-t,D,0,L),z,h-40,PC);poly(sideR(it,s,t,D-t,0,t),z,h-40,PC);poly(sideR(it,s,t,D-t,L-t,L),z,h-40,PC);
     poly(sideR(it,s,rim,D-rim,rim,L-rim),z+h-dep,dep-50,C3.white,0,{fin:"ceramic"});
@@ -2008,7 +2025,7 @@ try{window.__dom={get v3(){return v3;},get items(){return items;},get RU(){retur
 function sched3d(){if(v3&&v3.on&&!v3.pending){v3.pending=true;requestAnimationFrame(()=>{v3.pending=false;build3d();precompile();});}}
 function loadThree(){return window.THREE?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 const MCACHE={};
-const WOODX={teak:["Teak (záhradný)",[150,104,62],[112,74,42],[178,132,88],[78,50,28]],orech:["Orech tmavý",[112,82,60],[80,56,40],[140,108,82],[52,36,24]]};
+const WOODX={wenge:["Wenge (tmavá dyha)",[62,44,37],[44,30,25],[80,60,50],[30,20,16]],teak:["Teak (záhradný)",[150,104,62],[112,74,42],[178,132,88],[78,50,28]],orech:["Orech tmavý",[112,82,60],[80,56,40],[140,108,82],[52,36,24]]};
 const WOODS={shinnoki:["Shinnoki prírodná dubová dyha",[182,148,114],[142,110,80],[204,176,146],[100,76,54]],dub:["Dub pôvodný (teplý)",[179,149,117],[138,106,74],[205,176,140],[92,64,40]],prir:["Dub prírodný svetlý",[192,168,139],[152,128,102],[215,195,170],[112,90,68]],
   skand:["Dub bielený / škandinávsky",[213,200,181],[177,162,143],[231,221,206],[140,123,104]],greige:["Dub piesočný (greige)",[187,174,158],[147,134,119],[209,198,184],[108,97,84]],
   jasen:["Jaseň svetlý",[222,211,192],[190,176,154],[237,230,217],[150,134,112]]};
@@ -2154,7 +2171,7 @@ void main(){vec3 d=normalize(vD),s=normalize(sd);float h=max(d.y,0.),se=s.y,cs=d
   const ceil=new T.Group();for(const[x,y,w,h]of HX.ceil){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({color:0xf8f6f2,roughness:0.95,emissive:0x3a3936,side:T.DoubleSide}));m.rotation.x=Math.PI/2;m.position.set(x+w/2,CEIL+2,y+h/2);m.castShadow=true;ceil.add(m);}
   S.add(ceil);
   try{S.add(skirting());}catch(e){console.warn(e);}
-  const dm={},doorG=new T.Group(),rdoors=Object.assign({},winMov);S.add(doorG);for(const k in winMov)doorG.add(winMov[k].grp);for(const[x,y,w,h,z0,z1,c,di,ds,px,py]of doorParts()){const m=new T.Mesh(new T.BoxGeometry(w,z1-z0,h),dm[c]||(dm[c]=c===DOORW?new T.MeshStandardMaterial({color:c,roughness:0.42}):setFin(new T.MeshStandardMaterial({color:c}),finFor(c))));m.position.set(x+w/2,(z0+z1)/2,y+h/2);m.castShadow=m.receiveShadow=true;
+  const dm={},doorG=new T.Group(),rdoors=Object.assign({},winMov);S.add(doorG);for(const k in winMov)doorG.add(winMov[k].grp);for(const[x,y,w,h,z0,z1,c,di,ds,px,py]of doorParts()){const m=new T.Mesh(new T.BoxGeometry(w,z1-z0,h),dm[c]||(dm[c]=typeof c==="string"&&c.startsWith("wood:")?(()=>{const t=new T.CanvasTexture(woodTex(c.slice(5)));t.encoding=T.sRGBEncoding;return new T.MeshStandardMaterial({map:t,roughness:0.55});})():c===DOORW?new T.MeshStandardMaterial({color:c,roughness:0.42}):setFin(new T.MeshStandardMaterial({color:c}),finFor(c))));m.position.set(x+w/2,(z0+z1)/2,y+h/2);m.castShadow=m.receiveShadow=true;
     if(di==null){S.add(m);continue;}const k="door"+di;let mo=rdoors[k];if(!mo){mo=rdoors[k]={mv:{t:"door",ang:90},grp:new T.Group(),t:1,inv:true,A:new T.Vector3(0,1,0),s:ds,off:[px,0,py]};mo.grp.position.set(px,0,py);doorG.add(mo.grp);}
     m.position.x-=mo.off[0];m.position.z-=mo.off[2];m.userData.mv=k;mo.grp.add(m);}
   const furn=new T.Group();S.add(furn);const wel=new T.Group();S.add(wel);

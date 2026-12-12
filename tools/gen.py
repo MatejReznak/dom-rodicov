@@ -82,8 +82,10 @@ for o in H["openings"]:
         flags["glass"] = 1
     if "split" in o:
         flags["split"] = o["split"]          # 0 = jedno krídlo / pevné sklo bez priečky
+    if t == "d" and "dc" not in o:
+        flags["dc"] = "wood:wenge"           # všetky interiérové dvere wenge (podľa fotky kúpeľne)
     if "dc" in o:
-        flags["dc"] = int(o["dc"].lstrip("#"), 16)   # farba krídla a zárubne
+        flags["dc"] = int(o["dc"].lstrip("#"), 16) if o["dc"].startswith("#") else o["dc"]   # farba krídla a zárubne ("#hex" alebo "wood:wenge")
     sill = o.get("sill", 0)
     top = o.get("top", 1970)
     OPEN.append([x, y, w, h, t, sill, top, flags])
