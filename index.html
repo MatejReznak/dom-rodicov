@@ -127,7 +127,7 @@ label.check{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointe
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <div class="app">
   <header>
-    <h1>Dom rodičov <small>mierka v mm</small></h1>
+    <h1>Dom rodičov <small>mierka v mm · verzia 12.12. 20:54</small></h1>
     <div class="tools" role="toolbar" aria-label="Nástroje">
       <button id="t-select" aria-pressed="true" title="Vybrať a posúvať (V)">Vybrať</button>
       <button id="t-line" aria-pressed="false" title="Merať čiarou (M)">Merať</button>
@@ -1144,7 +1144,12 @@ function parts3(it){
     for(const zz of[z+200,z+h-200])for(const a of[x0+40,L-x0-40])out.push({P:sideR(it,s,0,D-70,a-15,a+15),z:zz,h:30,col:0x2a2c2f});
     out.push({cyl:[...mid(sideR(it,s,D-40,D-38,x0+15,x0+17)),11,z-110,110],col:0xb9bec3});out.push({cyl:[...mid(sideR(it,s,D-40,D-38,L-x0-17,L-x0-15)),11,z-110,110],col:0xb9bec3});
     return out;}
-  if(it.kind==="predstena"){const P0=footP(it);out.push({P:P0,z,h,col:it.tc==="floral"?"floral":it.tc?(String(it.tc).startsWith("wood:")?it.tc:lin(it.tc)):"wet"});if(Array.isArray(it.band)&&it.band.length){const BS=typeof it.band[0]==="number"?[it.band]:it.band,PB=insetPoly(P0,-3);for(const[b0,b1]of BS){const q0=Math.max(b0,z+1),q1=Math.min(b1,z+h-1);if(q1>q0)out.push({P:PB,z:q0,h:q1-q0,col:lin(it.bc||0x141110)});}}return out;}
+  if(it.kind==="predstena"){const P0=footP(it),TC=it.tc==="floral"?"floral":it.tc?(String(it.tc).startsWith("wood:")?it.tc:lin(it.tc)):"wet",zt=z+h;
+    // pásy obkladu ako vrstvy na sebe (žiadne prekrývajúce sa plochy → nebliká); pás až po vrch nechá 3 mm svetlý vrch poličky
+    const BS=Array.isArray(it.band)&&it.band.length?(typeof it.band[0]==="number"?[it.band]:it.band):[],DK=lin(it.bc||0x141110),L=[];
+    for(const[b0,b1]of BS){const q0=Math.max(b0,z),q1=Math.min(b1,zt);if(q1>q0)L.push([q0,q1>=zt-1?zt-3:q1]);}L.sort((a,b)=>a[0]-b[0]);
+    let cur=z;for(const[q0,q1]of L){if(q0>cur)out.push({P:P0,z:cur,h:q0-cur,col:TC});if(q1>q0)out.push({P:P0,z:q0,h:q1-q0,col:DK});cur=Math.max(cur,q1);}
+    if(zt>cur)out.push({P:P0,z:cur,h:zt-cur,col:TC});return out;}
   if(it.kind==="niche"||it.kind==="wc"){const s0=backSide(it,60),s=s0<0?0:s0,L=lenOf(it,s),D=depOf(it,s),Wd=0xdfc195;
     if(it.kind==="niche"){const T=18;poly(sideR(it,s,0,D,0,L),z,T,Wd);poly(sideR(it,s,0,D,0,L),z+h-T,T,Wd);poly(sideR(it,s,0,D,0,T),z,h,Wd);poly(sideR(it,s,0,D,L-T,L),z,h,Wd);poly(sideR(it,s,0,10,0,L),z,h,Wd);return out;}
     const B=mid(sideR(it,s,0,1,L/2-1,L/2+1)),F=mid(sideR(it,s,D-1,D,L/2-1,L/2+1)),fx=F[0]-B[0],fy=F[1]-B[1],fl=Math.hypot(fx,fy)||1;
